@@ -1,0 +1,265 @@
+/* *{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+ chỉ nên dùng cho dự án nhỏ , thay vào đó dự án lớn nên dùng LINK format ( thư viện reset css) có sẵn trên Inter ( ví dụ :normalize css cdn,...)*/
+
+
+
+:root{
+    --primary-color : #EE4D2D;
+    /* --primary-color-rgba : rgb(238, 77, 45); */
+    --white-color: #fff;
+    --black-color: #000;
+    --text-color : #333;
+    --border-color: #dbdbdb;
+    --star-gold-color: #ffce3e;
+    --navbar-height: 34px;
+    --header-height: 120px;
+    --header-with-search-height: calc(var(--header-height) - var(--navbar-height));
+}
+
+*{
+    box-sizing: inherit;
+}
+
+html{
+    font-size: 62.5%; /* ~10px -> HACK */ 
+    line-height: 1.6rem; /* 1 rem = px của cha = 10px ->  16px */
+    font-family: "Roboto", monospace; /* chủng kh chân */
+    box-sizing: border-box;
+}
+
+
+/* Responsive */
+.grid {
+    width: 1400px;
+    max-width: 100%;
+    margin : 0 auto;  /* căn giữa khối khi ở trong khối khác*/
+}
+
+.grid__full-width{
+    width: 100%;
+}
+
+/* Dùng theo tỉ lệ của Shoppe là 10px -> chia 2 -> 5px mõi bên
+theo lý thuyết là 24px -> 12px*/
+
+.grid__row{
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -5px;
+    margin-right: -5px;
+}
+
+/* Test */
+.grid__column-2{
+    padding-left: 5px;
+    padding-right: 5px;
+    width: 16.66667%;
+}
+
+.grid__column-2-4{ /*12/5=2.4 so với tỉ lệ cột ( 12 cột )*/
+    padding-left: 5px;
+    padding-right: 5px;
+    width: 20%; /* 5 ô sản phẩm -> 10 cột(100%) -> chia 5 -> 20%*/
+}
+
+.grid__column-10{
+    padding-left: 5px;
+    padding-right: 5px;
+    width: 83.33333%;
+}
+
+/* Modal */
+.modal{
+    position: fixed; /* 5 dòng : kích thước chiếm hết màn hình */
+    top: 0;
+    right: 0;
+    left:0;
+    bottom:0;
+    display: flex;
+    animation: fadeIn linear .1s;
+}
+
+.modal__overlay{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal__body{
+    /* width: 300px;
+    height: 300px; */
+    margin: auto; /* display:felx (cha) + margin auto (con) + width&height-> căn giữa thẻ cha*/
+    position: relative; /* overlay nằm trên body vì các thẻ này ngang cấp với nhau nên thẻ nào đc vt sau sẽ nổi lên trên 
+    nếu ngang cấp mà cái nào có position sẽ đc ưu tiên hơn -> thêm posi vào body để 2 thẻ ngang cấp
+    cách 2 : dùng z-index( giá trị  cao hơn thì nằm trên)*/
+    z-index: 1;
+    /* dùng animation scale để chuyển động êm(linear) hơn 
+    với --growth-from và to là 2 biến cục bộ được đặt trong thẻ sử dụng nó*/
+    animation: growth linear .2s;
+    --growth-from: 0.7;
+    --growth-to: 1;
+}
+
+/* Button style */
+.btn{
+    min-width: 124px;
+    height: 34px;
+    text-decoration: none;
+    border: none;
+    border-radius: 2px;
+    font-size: 1.4rem;
+    padding: 0 5px;
+    outline: none;
+    cursor: pointer;
+    color: var(--text-color) ;
+    display: inline-flex; /* flex nhma cùng nằm trên 1 dòng*/
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+}
+
+.btn.btn-normal{
+    background-color: var(--white-color);
+}
+
+.btn.btn-normal:hover{
+    background-color: rgba(0,0,0,0.05);
+}
+
+.btn.btn--size-s{
+    height: 30px;
+    font-size: 5px;
+    padding: 0 8px;
+}
+
+.btn.btn--primary{ /* 2 dấu chấm class liền nhau : yêu cầu thẻ có cả 2 thẻ đồng thời mới css được */
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.btn.btn--disable{
+    color: #949494;
+    cursor: default;
+    /* filter: :brightness(80%); giảm độ sáng */
+    background-color: #c3c3c3;
+}
+
+/* Selection */
+.select-input{
+    height: 34px;
+    padding: 0 5px;
+    border-radius: 2px;
+    background-color: var(--white-color);
+    min-width: 200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 1px 2px 0 #b2aeae;
+    z-index: 1;
+}
+
+.select-input__label{
+    font-size: 1.4rem;
+}
+
+.select-input__icon{
+    font-size: 1rem;
+    color: #919090;
+    position: relative;
+    top: 1px;
+}
+
+.select-input:hover .select-input__list{
+    display: block;
+}
+
+.select-input__list{
+    position: absolute;
+    left: 0; /* l & r =0 auto bằng chiều ngang thẻ cha chứa nó*/
+    right: 0;
+    top:25px; /* set cứng , nếu có nhiều thay đổi nên dùng %*/
+    border-radius: 2px;
+    background-color: var(--white-color);
+    list-style: none;
+    padding: 8px 16px;
+    display: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.select-input__link{
+    font-size: 1.4rem;
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 8px 0;
+}
+
+.select-input__link:hover{
+    color: var(--primary-color);
+
+}
+
+/* Pagination */
+.pagination{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+
+}
+
+.pagination-item{
+    margin: 0 12px;
+}
+
+.pagination-item--active .pagination-item__link{
+    color: var(--white-color);
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.pagination-item--active .pagination-item__link:hover{
+    background-color: #f17157;
+}
+
+.pagination-item__link{
+    --height:30px; /* đặt biến local*/
+    display: block; /* do thẻ a*/
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 300;
+    color: #939393;
+    min-width: 40px;
+    height: var(--height);
+    line-height: var(--height); /* cho height=line-height tự động căn giữa dọc và ngang*/
+    text-align: center;
+}   
+
+.pagination-item__icon{
+
+}
+
+/* Animation */
+@keyframes fadeIn{
+    from {
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
+
+@keyframes growth {
+    from{
+        transform: scale(var(--growth-from));
+    } 
+    to {
+        transform: scale(var(--growth-to));
+    }
+}

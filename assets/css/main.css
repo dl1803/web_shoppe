@@ -1,0 +1,1388 @@
+.header{
+    height: var(--header-height);
+    background-image: linear-gradient(0,#fe6433,#f53e2d);
+}
+
+.header__navbar{
+    display: flex;
+    justify-content: space-between;
+    /* height: var(--navbar-height); */
+}
+
+.header__navbar-list{
+    list-style: none;
+    padding-left: 0; /* mặc định của list cách left 40px nên bỏ*/
+    margin: 6px 0 0;
+    display: flex; /* làm cho all item nằm ngang*/
+}
+
+
+.header__navbar-item{
+    margin: 0 8px;
+    position: relative;
+    min-height: 26px;
+}
+
+.header__navbar-item-icon{
+    margin-right: 4px;
+}
+
+.header__navbar-user{
+    display: flex;
+    justify-items: center;
+    position: relative;
+}
+
+.header__navbar-user:hover .header__navbar-user-menu{
+    display: block;
+}
+
+.header__navbar-user-img{
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.2);
+    margin-top: -3px;
+}
+
+.header__navbar-user-name{
+    margin-left: 4px;
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+.header__navbar-user-menu{
+    position: absolute;
+    padding-left: 0;
+    right: -10px;
+    top: calc(100% + 4px);
+    background-color: var(--white-color);
+    border-radius: 2px;
+    width: 160px;
+    list-style: none;
+    box-shadow: 0 1px 2px 0 #e0e0e0;
+    z-index: 15;
+    display: none;
+}
+
+.header__navbar-user-menu::before{ /* tiện để làm cầu hover notify*/
+    content:"";
+    border-style:solid;
+    border-width: 20px 27px; /* dùng hình chữ nhật để cho tamgiac toẹt ra*/
+    border-color: transparent transparent var(--white-color) transparent; /* 4 hình tam giác gộp thành 1 hvuong nhưng 3 hình top right left trong suốt */
+    position: absolute;
+    right: 6px; /* cách phải */
+    top: -30px; /* cách trên mà âm thì lồi trên , do tổng ô vuông border là 20+20 =40px nên -40px mới dời hình tamgiac ở bottom lên*/
+}
+
+.header__navbar-user-menu::after{
+    content: "";
+    display: block;
+    position: absolute;
+    top: -8px;
+    right: 0;
+    width: 58%;
+    height: 8px;
+    /* background-color: black; */
+}
+
+
+.header__navbar-user-item--separate{
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.header__navbar-user-item a{
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.4rem;
+    font-weight: 400;
+    padding: 8px 16px;
+    display: block;
+}
+
+.header__navbar-user-item a:first-child{
+    border-top-left-radius:2px ;
+    border-top-right-radius:2px ;
+}
+
+.header__navbar-user-item a:last-child{
+    border-bottom-left-radius:2px ;
+    border-bottom-right-radius:2px ;
+}
+
+.header__navbar-user-item a:hover{
+    background-color: #fafafa;
+}
+
+.header__navbar-item--has-qr:hover .header__qr{ /* apply vào header__qr trong khi hasqr đc hover vào */
+    display: block; /* hiện lại header__qr*/
+}
+
+.header__navbar-item--has-notify:hover .header__notify{
+    display: block;
+}
+
+.header__navbar-item,
+.header__navbar-item-link{
+    display: inline-flex; /* nếu kh có inline sẽ bị xuống dòng , vẫn để flex thôi ciungx đc nếu thẻ cha của nó đã gắn flex(navbar-list) */
+    font-size: 1.3rem;
+    color: var(--white-color);
+    text-decoration: none;
+    font-weight: 300;
+}
+
+.header__navbar-item:hover,
+.header__navbar-item-link:hover{
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+}
+
+.header__navbar-item--strong{
+    font-weight: 400;
+}
+
+.header__navbar-item--separate::after{
+    content: "";
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 14px;
+    background-color: #FB9086;
+    right: -9px; /*0->-9*/
+    top: 35%; /* 0->50%->35% vị trí giữa height của thẻ li*/
+/* vì kc giữa 2 chữ shop và kết 16px (8+8) mà dấu | có phụ thuộc vào cha(right 0,top 0 tức là ở vị trí mép trên bên phải of cha) nên để ra giữa thì dùng margin âm ra giữa là -8 ,-9 px*/
+    transform: translateY(-50%); /* -50% kích thước height hiện tại của nó*/
+}
+
+.header__navbar-icon-link{
+    text-decoration: none;
+    color: var(--white-color);
+    margin: 0 2px;
+}
+
+/* Header QR code */
+.header__qr{
+    background-color: var(--white-color);
+    width: 186px;
+    position: absolute;
+    left: 0;
+    top: 100%; /*cách 100% của thẻ cha chứa nó*/
+    padding: 8px;
+    border-radius: 2px;
+    display: none;
+    animation: fadeIn ease-in .3s;
+    z-index: 1;
+    box-shadow:0 1px 2px rgba(0,0,0,0.1) ;
+}
+
+.header__qr::before{
+ /* dùng làm cầu bắc qua qr , vì nếu dùng top ở qr : 118% thì sẽ có khoảng hở khiếm cho việc rê qua qr bị mất đi 
+ nên dùng lớp giả ẩn để khi rê lên có cầu bắc sang kh bị mất */ 
+    content:"";
+    display:block;
+    position: absolute;
+    width: 100%;
+    height: 20px;
+    left: 0;
+    top: -16px;
+}
+
+.header__qr-apps{
+    display: flex;
+    justify-content: space-between;
+}
+
+.header__qr-img{
+    width: 100%; /* nằm gọn trong header_qr */
+    margin-bottom: 6px;
+}
+
+.header__qr-link:nth-child(1){ /* con thứ 1 của qrlink*/
+    margin-left: 11px;
+}
+
+
+.header__qr-link:nth-child(2){ /* con thứ 2 của qrlink*/
+    margin-right: 11px;
+}
+
+.header__qr-download-img{
+    height: 16px;
+}
+
+/* Header notification */
+
+.header__notify{
+    position: absolute;
+    top:118%;
+    right: 0;
+    width: 404px;
+    background-color: var(--white-color);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 2px;
+    cursor: default;
+    transform-origin: calc(100% - 32px) top; /* định được vị trí tâm của việc scale rộng ra : từ trái sang 90%(X) - bên trên(Y) rộng ra
+    vì để chắc ăn nên dùng calc( chiều ngang của thẻ bị instead thì sẽ lệch rất nhiều ) để tính theo 100% - độ lệch tâm(X/Y) */
+    animation: headerNotifyGrowth ease-in 0.2s;
+    will-change: opacity, transform; /* nói cho trình duyệt bt rằng animation gì sẽ thay đổi -> giúp tối ưu chuyển động cho attr đó hơn */
+    /* -webkit-animation: headerNotifyGrowth  ease-in 0.2s;
+    -ms-zoom-animation: headerNotifyGrowth  ease-in 0.2s;
+    -o-animation: headerNotifyGrowth  ease-in 0.2s;
+    -moz-animation: headerNotifyGrowth  ease-in 0.2s; */
+    display: none;
+    z-index: 10;
+}
+
+.header__notify::before{ /* tiện để làm cầu hover notify*/
+    content:"";
+    border-style:solid;
+    border-width: 20px 27px; /* dùng hình chữ nhật để cho tamgiac toẹt ra*/
+    border-color: transparent transparent var(--white-color) transparent; /* 4 hình tam giác gộp thành 1 hvuong nhưng 3 hình top right left trong suốt */
+    position: absolute;
+    right: 4px; /* cách phải */
+    top: -30px; /* cách trên mà âm thì lồi trên , do tổng ô vuông border là 20+20 =40px nên -40px mới dời hình tamgiac ở bottom lên*/
+}
+
+.header__notify::after{ /*để làm cầu hover cho notify*/
+    content:"";
+    display: block;
+    position: absolute;
+    width: 90px;
+    height: 20px;
+    right: 0;
+    top: -18px;
+}
+
+@keyframes headerNotifyGrowth {
+    from {
+        opacity: 0;
+        transform: scale(0); /* scale : độ phóng to thu nhỏ = 0-1*/
+    }
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.header__notify-header{
+    height: 40px;
+    background-color: var(--white-color);
+}
+
+.header__notify-header h3{
+    color: #666;
+    margin: 0 0 0 12px;
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 40px;
+    user-select: none; /* ng dùng kh được chọn / copy */
+}
+
+.header__notify-list{
+    padding-left: 0;
+}
+
+.header__notify-item{
+    display: flex;
+}
+
+.header__notify-item:hover{
+    background-color: #f7f7f7;
+}
+
+.header__notify-item--viewed{
+    background-color: rgba(238, 77, 45,0.1);
+}
+
+
+.header__notify-link{
+    display: flex;
+    padding: 12px;
+    text-decoration: none;
+}
+
+.header__notify-img{
+    width: 48px;
+    /* object-fit: contain; tự động căn chỉnh giúp hình kh bị méo trong ô nhỏ hơn so với kt */
+}
+
+.header__notify-info{
+    margin-left: 12px;
+}
+
+.header__notify-name{
+    display: block;
+    font-size: 1.4rem;
+    color: var(--black-color);
+    font-weight: 500;
+    margin-bottom: 6px;
+    line-height: 1.8rem;
+}
+
+.header__notify-desc{
+    display: block;
+    font-size: 1.2rem;
+    color: #756F6E;
+    font-weight: 350;
+    line-height: 1.4rem;
+}
+
+.header__notify-footer{
+    display: flex;
+}
+
+.header__notify-footer-btn{
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 8px 0;
+    width: 100%;
+   /* margin: auto; /* dùng padding left&right + flex + margin auto -> căn giữa mà kh phải padding vào thẻ cha , tức nó tự động co giãn kh phụ thuộc cố định -> chỉ 1 vùng nhỏ vùng chọn đc*/
+   /* hoặc : flex(ở cha)/block(ở con) + width +  text-align center -> full vùng chọn*/
+    font-size: 1.4rem;
+    font-weight: 400;
+    text-align: center;
+}
+
+
+/* Authen modal */
+.auth-form{
+    width: 500px;
+    background-color: var(--white-color);
+    border-radius: 5px;
+    overflow: hidden; /* con vượt qua cha -> ẩn : vì thẻ socials (con) có background đè lên cha ẩn borderradius của cha*/
+}
+
+.auth-form__container{
+    padding : 0 32px;
+}
+
+.auth-form__header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    margin-top: 10px;
+}
+
+.auth-form__heading{
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--text-color);
+
+}
+
+.auth-form__switch-btn{
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.auth-form__input{
+    width: 100%;
+    height: 40px;
+    margin-top: 16px;
+    padding: 0 12px;
+    font-size: 1.4rem;
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    outline: none;
+}
+
+.auth-form__input:focus{ /* lớp giả : nhấn vào hiện outline*/
+    border-color: #777;
+}
+
+.auth-form__aside{
+    margin-top: 18px;
+}
+
+.auth-form__policy-text{
+    font-size: 1.2rem;
+    line-height: 1.8rem;
+    text-align: center;
+    padding: 0 12px;
+}
+
+.auth-form__text-link{
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.auth-form__controls{
+    margin-top: 80px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.auth-form__controls-back{
+    margin-right: 8px;
+}
+
+.auth-form__socials{
+    display: flex;
+    justify-content: space-between;
+    background-color: #f5f5f5;
+    padding: 16px 36px;
+    margin-top: 22px;
+}
+
+.auth-form__socials-icon{
+    font-size: 1.8rem;
+}
+
+.auth-form__socials--fb{
+    color: var(--white-color);
+    background-color: #3A5A98;
+
+}
+
+.auth-form__socials--fb
+.auth-form__socials-icon{
+    color: var(--white-color);
+}
+
+.auth-form__socials--gg{
+    background-color: var(--white-color);
+    color: #666;
+}
+
+
+.auth-form__socials-title{
+    margin: 0 36px;
+}
+
+.auth-form__help{
+    display: flex;
+    justify-content: flex-end;
+}
+
+.auth-form__help-link{
+    text-decoration: none;
+    font-size: 1.4rem;
+    color: #939393;
+}
+
+.auth-form__help-separate{
+    display: block;
+    border-left: 1px solid #EAEAEA;
+    height: 20px;
+    margin: -2px 16px 0; /* cách 1*/
+    /* 
+    cách 2 :
+    display: flex;
+    justify-content: flex-end;
+    align-items: center; */
+}
+
+.auth-form__help-link-forgot{
+    color: var(--primary-color);
+}
+
+/* Header With Search */
+
+.header-with-search{
+    height: var(--header-with-search-height);
+    display: flex;
+    align-items: center;
+    margin: 0 8px;
+
+}
+
+.header__logo{
+    width: 200px;
+}
+
+.header__logo-link{
+    text-decoration: none;
+    color: transparent;
+}
+
+.header__logo-img{
+    width: 150px;
+    color: var(--white-color);
+}
+
+.header__search{
+    background-color: var(--white-color);
+    height: 40px;
+    flex: 1;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+}
+
+.header__cart{
+    width: 150px;
+    text-align: center;
+}
+
+.header-cart-wrap{ /* thêm thẻ wrap để thu nhỏ phạm vi giỏ hàng*/
+    position: relative;
+    display: inline-block; /* kh thừa kế từ cha (block) header__cart*/
+    padding: 0 12px;
+    cursor: pointer;
+    z-index: 12;
+}
+
+.header__cart:hover .header__cart-list{
+    display: block;
+}
+
+.header__cart-icon{
+    color: var(--white-color);
+    font-size: 2.4rem;
+    /* margin-top: 2px; */                      
+}
+
+.header__cart-list{ 
+    position: absolute;
+    top: 131%;
+    right: 0px;
+    background-color: var(--white-color);
+    width: 400px;
+    /*height: 400px; /*không nên set height vì thẻ sẽ bị cố định nên dùng padding vì để thẻ có thể dài ngắn tùy ý theo kt nội dung*/
+    border-radius: 2px;
+    box-shadow: 0 1px 32px 0 rgba(0,0,0,0.2);
+    animation: fadeIn ease-in .1s;
+    cursor: default;
+    display: none;
+    z-index: 1;
+}
+.header-cart-list-item{
+    padding-left: 0;
+    list-style: none;
+    height: 55vh; /* set chiều cao để khi vượt qua sẽ bị ẩn
+    nhưng kh nên cố định mà dùng theo tỉ lệ màn hình : vh  = 55% chiều cao web */
+    overflow-y: auto; /* set -y( trục dọc) để dùng cho vc kéo dọc - auto : vượt quá giới hạn sẽ tự động có thanh lăn */
+}
+
+.header-cart-item{
+    display: flex;
+    /* align-items: center; căn giữa ảnh - head - body (cách 2 - cách 1:tự căng chỉnh margin/padding) */
+}
+
+.header-cart-item:hover{
+    background-color:#f8f8f8 ;
+}
+
+.header-cart-img{
+    width: 42px;
+    height: 42px;
+    margin: 12px;
+    border: 1px solid #e8e8e8;
+}
+
+.header-cart-heading{
+    text-align: left;
+    margin: 12px 0 8px 12px;
+    font-size: 1.4rem;
+    color: #999;
+    font-weight: 400;
+}
+
+.header-cart-item-info{
+    width: 100%;
+    margin-right: 12px;
+}
+
+.header-cart-item-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+}
+
+.header-cart-item-name{
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--text-color);
+    margin: 0;
+    /* set giới hạn dòng */
+    line-height: 2rem;
+    max-height: 4rem; /* chú ý : tối đa 4 rem ( chỉ áp dụng khi dài ra thôi), nếu k thì trở lại bình thường sao cho vừa đủ content*/ 
+    overflow: hidden;
+    flex:1; /* có nhiều items và có 1 cái flex 1 thì nó chiếm phần dư, trở về vị trí ban đầu*/
+    padding-right: 16px ;
+    text-align: left; /* sửa bị đẩy ra giữa(content ngắn)*/
+    /* thêm 3 chấm , giới hạn 2 dòng */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.header-cart-item-price{
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--primary-color);
+}
+
+.header-cart-item-multiply{
+    font-size: 0.9rem;
+    color: #757575;
+    margin: 0 4px;
+}
+
+.header-cart-item-qnt{
+    color: #757575;
+    font-size: 1.2rem;
+}
+
+.header-cart-item-body{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+
+.header-cart-item-desc{
+    color: #757575;
+    font-size: 1.2rem;
+    font-weight: 300;
+}
+
+.header-cart-item-remove{
+     color:var(--text-color);
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+.header-cart-item-remove:hover{
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.header__cart-view-cart{
+    float: right;
+    margin: 0 12px 12px 0;
+}
+
+.header__cart-view-cart:hover{
+    background-color: #f05d41;
+}
+ 
+
+.header__cart-list::after{ /* tiện làm cầu nối*/
+    content: "";
+    position: absolute;
+    right: 0px;
+    top:-30px;
+    border-width: 20px 26px;
+    border-style: solid;
+    border-color: transparent transparent var(--white-color) transparent;
+    cursor: pointer;
+}
+
+
+.header__cart-list--no-cart{
+    padding: 52px 0 66px 0;
+}
+
+.header__cart-list--no-cart .header__cart-no-cart-img,
+.header__cart-list--no-cart .header__cart-list--no-cart-msg
+/* độ ưu tiên cao hơn nếu kh có list-no-cart*/
+{
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+.header__cart-no-cart-img{
+    width: 25%;
+    display: none;
+}
+
+.header-cart-notice{
+    position: absolute;
+    padding: 1px 7px;
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    line-height: 1.2rem;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: 2px solid #ee4d2d;
+    top:-22%;
+    right: -12px;
+    font-weight: 600;
+}
+
+.header__cart-list--no-cart-msg{
+    display: none;
+    font-size: 1.4rem;
+    margin-top: 8px;
+    color: var(--text-color);
+}
+
+.header__search-input-wrap{
+    flex:1;
+    height: 100%; /* lấy 100% cc thẻ */
+    position: relative;
+}
+
+.header__search-input{
+    width: 100%;/* do thẻ cha đã có chiều dài và chiều cao nên dùng % OK*/
+    height: 100%; /* lấy 100% cc thẻ chứa nó (wrap) */
+    border: none;
+    outline: none;
+    font-size: 1.4rem;
+    color: var(--text-color);
+    padding: 0 16px;
+    border-radius: 2px;
+}
+
+.header__search-select{
+    border-left: 1px solid #e8e8e8;
+    padding-left: 16px;
+    position: relative;
+}
+
+.header__search-select-label{
+    font-size: 1.4rem;
+    color: var(--text-color);
+}
+
+.header__search-select-icon{
+    font-size: 1rem;
+    color: #919090;
+    margin: 0 14px 0 8px;
+    position: relative; /* dùng dể di chuyển icon mà kh ảnh hưởng đến kt thẻ cha(cách margin) */ 
+    top: 1px;
+}
+
+.header__search-btn{
+    border: none;
+    background-color: var(--primary-color);
+    height: 34px;
+    width: 60px;
+    border-radius: 2px;
+    margin-right: 3px;
+    outline: none;
+}
+
+.header__search-btn:hover{
+    background-color: #fb6445;
+    cursor: pointer;
+}
+
+.header__search-btn-icon{
+    font-size: 1.4rem;
+    color: var(--white-color);
+    padding: 8px 0;
+
+}
+
+.header__search-select:hover .header__search-option{
+    display: block;
+}
+
+
+.header__search-option{
+    position: absolute;
+    right: 0;
+    top: 118%;
+    width: 130px;
+    list-style: none;
+    box-shadow: 0 1px 2px #ede5e5;
+    padding-left: 0;
+    border-radius: 2px;
+    display: none;
+    animation: fadeIn ease-in .1s;
+
+}
+
+.header__search-option::after{
+    content: "";
+    display: block;
+    width: 100%;
+    height: 30px;
+    top: -20px;
+    left: 0;
+    position: absolute;
+    /* background-color: red; */
+}
+
+
+.header__search-option-item{
+    background-color: var(--white-color);
+    padding: 8px 8px;
+}
+
+.header__search-option-item:first-child{ /* trỏ đến thẻ li con đầu */
+    border-top-left-radius:3px ;
+    border-top-right-radius:3px ;
+}
+
+.header__search-option-item:last-child{ /* trỏ đến thẻ li con cuối */
+    border-bottom-right-radius:3px ;
+    border-bottom-left-radius:3px ;
+}
+
+.header__search-option-item:hover{
+    background-color: #fafafa;
+    cursor: pointer;
+}
+
+.header__search-option-item span{
+    font-size: 1.4rem;
+    color: var(--text-color);
+    margin-left: 10px;
+}
+
+.header__search-option-item i{
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    font-weight: 1000;
+    margin-left: 12px;
+    display: none;
+}
+
+.header__search-option-item--active i{
+    display: inline-block;
+}
+
+.header__search-input:focus ~ .header__search-history{ /* khi đặt(nhấp vào) con trỏ chuột vào input thì (~): select vào tất cả thẻ chứa tên ... sau nó (thẻ history) */
+     display: block;
+}
+
+/* Search history */
+.header__search-history{
+    position: absolute;
+    top:calc(100% + 2px);
+    left:0;
+    width: calc(100% - 16px);
+    background-color: var(--white-color);
+    border-radius: 2px;
+    box-shadow: 0 1px 5px #c4c4c4;
+    display: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.header__search-history-heading{
+    margin: 6px 12px ;
+    font-size: 1.4rem;
+    color: #999;
+    font-weight: 400;
+}
+
+.header__search-history-list{
+    padding-left: 0;
+    list-style: none;
+    margin:6px 0 0;
+
+}
+
+.header__search-history-item {
+    height: 38px;
+    padding: 0 12px;
+    line-height: 38px; /* cho line-height bằng với height => auto căn giữa dòng*/
+}
+
+
+.header__search-history-item:hover{
+    background-color: #fafafa;
+}
+
+
+.header__search-history-item a{
+    text-decoration: none;
+    font-size: 1.4rem;
+    color: var(--text-color);
+    display: block; /* kế thừa kt cha để  trỏ vùng nào cũng có hình bàn tay*/
+}
+
+/* App Container */
+.app__container{
+    background-color: #f5f5f5;
+}
+
+.app__content{
+    padding-top: 36px;
+}
+
+.category{
+    background-color: var(--white-color);
+    border-radius: 2px;
+}
+
+.category__heading{
+    font-size: 1.6rem;
+    color: var(--text-color);
+    padding: 18px 16px 0;
+    margin-top: 0;
+    /* border-bottom: 1px solid rgba(0,0,0,0.05); */
+    text-transform: uppercase; /* full chữ in */
+}
+
+.category__heading-icon{
+    font-size: 1.4rem;
+    margin-right: 4px;
+    font-weight: 400;
+}
+
+.category__list{
+    padding:0 0 6px 0;
+    list-style: none;
+    margin-left: 6px;
+}
+
+.category-item{
+    position: relative;
+}
+
+.category-item:first-child::before{ /* với thẻ con đầu tiên có lớp giả : bỏ gạch đầu*/
+    display: none;
+}
+
+.category-item::before{
+    border-top: 1px solid #e1e1e1;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 22px;
+}
+
+.category-item--active .category-item__link{ /* set modify cho item__link có thẻ cha(modify) là active : gắn kèm thẻ cha để tăng độ ưu tiên set modify cho con*/
+    color: var(--primary-color);    
+}
+
+
+.category-item--active .category-item__link:before{ /* border nhọn */
+    position: absolute;
+    content: "";
+    border: 4px solid ;
+    border-color: transparent transparent transparent var(--primary-color);
+    top: 50%; /* cách 50% chiều cao của thẻ chứa nó*/
+    left: 6px;
+    transform: translateY(calc(-50% - 1px)); /* 50% - 2px chiều cao của chỉnh nó(- ->đi ngược lên trên) */ 
+    /* dùng cách này an toàn hơn vì sau này khi có padding thêm thì nó vẫn sẽ luôn nằm ở giữa dòng chữ*/
+}
+
+.category-item__link{
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    padding: 12px 16px;
+    display: block; /* để ăn theo thẻ cha -> padding mới được*/
+    /* Chuyển động */
+    position: relative;
+    right: 0;/* mặc định : bằng 0*/
+    transition: right linear 0.1s;
+    /* nghĩa là : ban đầu right :0 -> trans có tác dunjgkhi hover vào tạo chuyển động chạy : right 0 -> -4 kiểu linear 0.1s*/ 
+}
+
+.category-item__link:hover{
+    right: -4px;
+    color: var(--primary-color);
+}
+
+/* Home Sort + Filter */
+.home-filter{
+    background-color: rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    padding: 12px 22px;
+    border-radius: 2px;
+}
+
+.home-filter__label{
+    font-size: 1.4rem;
+    color: #555;
+    margin-right: 16px;
+}
+
+.home-filter__btn{
+    margin-right: 12px;
+    min-width: 90px; /* min của btn là 124px nhưng btn ở home nhỏ hơn nên set lại*/
+    box-shadow: 0 1px 2px 0 #b2aeae;
+}
+
+.home-filter__page{
+    display: flex;
+    margin-left: auto; /* lấy hết chỗ trống còn lại bên trái để phần tử dạt sang phải.nếu cả left và right: trình duyệt chia đều khoảng trống hai bên, nên phần tử sẽ nằm giữa*/
+}
+
+.home-filter__page-num{
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-right: 22px;
+        display: flex;
+    align-items: center;
+}
+
+.home-filter__page-current{
+    color: var(--primary-color);
+}
+
+.home-filter__page-control{
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    width: 72px;
+    height: 36px;
+    box-shadow: 0 1px 2px 0 #b2aeae;
+}
+
+.home-filter__page-btn{
+    flex: 1; /* chỉ cần set h,w,flex cho thẻ cha thẻ con flex=1 => auto chia đều kt*/
+    background-color: var(--white-color);
+    display: flex;
+    text-decoration: none;
+}
+
+.home-filter__page-btn--disable{
+    background-color: #f9f9f9;
+    cursor: default;
+}
+
+.home-filter__page-btn--disable .home-filter__page-icon{
+    color: #ccc;
+}
+
+.home-filter__page-btn:first-child{ /* nút < trái ( con đầu )*/
+    border-right: 1px solid #eee;
+}
+
+.home-filter__page-icon{
+    margin: auto;/* tự căng chỉnh khoảng trống l,r của mõi thẻ con nhỏ ở trong để căn giữa*/
+    color: #555;
+    font-size: 1.2rem;
+}
+
+/* Product item */
+.home-product{
+    margin-bottom: 10px;
+}
+
+.home-product-item{
+    display: block; /* thêm vì thẻ a , kh sẽ bị méo*/
+    text-decoration: none;
+    background-color:var(--white-color) ;
+    margin-top: 10px;
+    position: relative;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .1);
+    transition: transform linear 0.1s; /* nếu có chuyển động(ở hover) liên quan transform thì ốp chuyển dộng lỉnear vào và 0,1s*/
+    will-change: transform ; /* để trình duyệt hiểu và tối ưu thì đi kèm với cái này */
+}
+
+.home-product-item:hover{
+    box-shadow: 0 1px 20px 0 rgba(0, 0, 0, .05);
+    transform: translateY(-1px);
+}
+
+.home-product-item__img{ /* nên dùng background-img với url */
+    padding-top:100%; /* được hiểu là 100% chiều ngang của thẻ chứa nó (product-item)*/
+    background-repeat: no-repeat; /* ảnh kh bị lặp lại hay cắt bỏ phần thừa*/
+    background-size: cover; /* cover/contain : co ảnh phủ hết khung, có thể bị crop */ 
+    background-position: top center;   /* top kéo đầy lên trên, top luôn lấy phần giữa ảnh làm tâm */ 
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+}
+
+.home-product-item__name{
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text-color);
+    line-height: 1.8rem;
+    padding: 10px 10px 0;
+    height: 4.6rem; /*set để ẩn chữ khi quá 2 dòng vì mỗi dòng có lineheight:1.8rem x2 + 10px padding */
+    margin: 0;
+    border-top: 1px solid #e8e8e8;
+    display: block; /* -webkit-box kh chạy được thì chạy block*/
+    /* cách 1*/
+    overflow: hidden;
+    display: -webkit-box; 
+    -webkit-box-orient: vertical; /* hướng dòng : dọc */
+    -webkit-line-clamp: 2 ; /*giới hạn nội dung của khối -> set được số dòng hiển thị và sau đó dùng "...* ở dòng thứ x */ 
+    /* cách 2 : phòng khi cách 1 kh chạy đc trên 1 số trình duyệt */
+    /* overflow: hidden;          /* Ẩn phần text bị tràn */
+    /* white-space: nowrap;       /* Không cho text xuống dòng, giữ trên 1 hàng */
+    /* text-overflow: ellipsis;   /* Nếu text quá dài thì hiện dấu "..." ở cuối */
+    /* Kết quả: đoạn text sẽ hiển thị trên MỘT DÒNG DUY NHẤT, và nếu dài quá khung thì nó sẽ bị cắt và thêm ... ở cuối. */
+}
+
+.home-product-item__price{
+    display: flex;
+    align-items: baseline; /* đưa các nội dung về trên cùng 1 chân dòng */
+    flex-wrap: wrap; /*nếu tiền quá lớn sẽ tự động xuống dòng */
+    margin: 10px 0 0 10px;
+}
+
+.home-product-item__price-old{
+    font-size: 1.4rem;
+    color: #666;
+    text-decoration: line-through;
+}
+
+.home-product-item__price-current{
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    margin-left: 10px;
+}
+
+.home-product-item__action{
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 10px;
+}
+
+.home-product-item__like{
+    font-size: 1.3rem;
+}
+
+.home-product-item__like-icon-empty{
+
+}
+
+i.home-product-item__like-icon-fill{ /* dùng thêm i ở đầu để tăng độ ưu tiên - do ban đầu icon của fa có display: inline-block rồi */
+    display: none;
+    color: #f63d30;
+    font-size: 1.3rem;
+}
+
+/* khi có liked thì ẩn empty-hiện fill và ngược lại */
+.home-product-item__like--liked .home-product-item__like-icon-fill{
+    display: inline-block;
+}
+
+.home-product-item__like--liked .home-product-item__like-icon-empty{
+    display: none;
+}
+
+.home-product-item__rating{
+    font-size: 0.7rem;
+    /* nếu kh dùng font-size đc  thì dùng transform: scale(xx);
+    kèm transform-origin: right; tức sẽ lấy tâm thu nhỏ sát bên phải*/
+    color: #d5d5d5;
+    margin:1px 0 0 auto; /* đấy sát phải */ 
+
+}
+
+.home-product-item__rating-icon + .home-product-item__rating-icon{
+    margin-left: 2px;
+}
+
+.home-product-item__star--gold{
+    color: var(--star-gold-color);
+}
+
+.home-product-item__sold{
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin-left: 8px; /* nên dùng cho cái này thay vì raiting vì này lúc có lúc k */
+}
+
+.home-product-item__origin{
+    display: flex;
+    justify-content: space-between;
+    margin: 0 10px;
+    color: #595959;
+    font-size: 1.2rem;
+    font-weight: 300;
+    padding-bottom: 10px;
+}
+
+.home-product-item__brand{}
+
+.home-product-item__origin-name{}
+
+
+.home-product-item__favourite{
+    position: absolute;
+    top: 10px;
+    left:-4px;
+    background-color: currentColor;
+    color: var(--primary-color); /* dùng currentColor để khi chọn màu color cho chữ background tự động lấy màu của color set*/
+    /* chữ k có màu primary vì ở thẻ con đã set rồi nên được ưu tiên hơn */
+    font-size: 1.2rem;
+    font-weight: 550;
+    line-height: 1.6rem;
+    padding-right: 5px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
+
+.home-product-item__favourite i{
+    font-size: 0.9rem;
+    margin: 0 2px 0 4px;
+    position: relative;
+    top: -1px;
+    color: var(--white-color);
+}
+
+.home-product-item__favourite span{
+    color: var(--white-color);
+}
+
+.home-product-item__favourite::after{ /* thẻ con áp dụng được currentColor của thẻ cha*/
+    content: ""; 
+    /* tạo 1 hình vuông có 2 tam giác: top/bottom - right/left */
+    border-top: 4px solid currentColor;
+    border-left: 4px solid transparent;
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    filter: brightness(60%); /* làm cho tông màu tối hơn hay giảm dộ sáng*/
+}
+
+.home-product-item__sale-off{
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 40px;
+    height: 36px;
+    background-color: rgba(255,216,64,0.94);
+    text-align: center;
+    padding-top:3px;
+    border-top-right-radius: 2px;
+}
+
+.home-product-item__sale-off::after{
+    content:"";
+    position: absolute;
+    right: 0;
+    bottom: -4px;
+    /* Cách tạo hình vạc ( nửa hình chữ nhật ) -> cho border-top = 0 */
+    border-width:0 20px 4px;
+    border-style: solid;
+    color: rgba(255,216,64,0.94); /* set color để dùng currentColor*/
+    border-color: transparent currentColor transparent currentColor;
+
+}
+
+.home-product-item__sale-off-percent{
+    font-size: 1.2rem;
+    color:#ee4d2d;
+    font-weight: 600;
+    line-height: 1.2rem;
+}
+
+.home-product-item__sale-off-label{
+    font-size: 1.3rem;
+    line-height: 1.3rem;
+    font-weight: 600;
+    color:var(--white-color);
+    letter-spacing: 0.5px; /* kc giữa các kí tự*/
+}
+
+.home-product__pagination{ /* nên thêm class để căn chỉnh vị trí ở file main thay vì base( dùng để đặt style chung)*/
+    padding-top: 48px;
+    margin-bottom: 32px;
+}
+
+/* Footer */
+.footer{
+    padding-top: 20px;
+    border-top: 4px solid var(--primary-color);
+    background-color: var(--white-color);
+}
+
+.footer__heading{
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    color: var(--text-color);
+}
+
+.footer__list{
+    padding-left: 0;
+    list-style: none;
+}
+
+.footer-item{
+    display: flex;
+    align-items: center;
+}
+
+.footer-item__link{
+    text-decoration: none;
+    color: #737373;
+    font-size: 1.2rem;
+    padding: 6px 0;
+}
+
+.footer-item__link:hover{
+    color: var(--primary-color);
+}
+
+.footer-item-icon{
+    color: #737373;
+    font-size: 1.4rem;
+    margin-right: 4px;
+}
+
+.footer__download{
+    display: flex;
+}
+
+.footer__download-qr{
+    width: 80px;
+    object-fit: contain;   /* Dùng cho thẻ IMG: Giữ nguyên tỉ lệ ảnh, co giãn để vừa khung,
+                              không bị cắt; có thể xuất hiện khoảng trống */
+    border: 1px solid var(--border-color);
+}
+
+.footer__download-apps{
+    margin-left: 16px;
+    display: flex;
+    justify-content: space-around;
+    flex-direction: column; /* chuyển main-axis thành cột*/
+}
+
+.footer__download-app-link{
+    text-decoration: none;
+    color: transparent;
+    display: block;
+}
+
+.footer__download-app-img{
+    height: 18px;
+}
+
+.footer__end{
+    min-height: 180px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.footer__policy{
+    margin:0;
+    font-size: 1.2rem;
+    color: #737373;
+    position: relative;
+}
+
+.footer__policy-item{
+    position: relative;
+    padding:0 26px;
+}   
+
+.footer__policy-item--separate::after{
+    content: "";
+    position: absolute;
+    display: block;
+    width: 1px;
+    height: 14px;
+    background-color: #cecdcd;
+    right: -2px;
+    top: 0%;
+}   
+
+.footer__policy-item--separate:last-child:after{
+    display: none;
+}
+
+
+.footer__text{
+    margin: 40px 0 0 0;
+    color: #5e5d5d;
+    font-size: 1.2rem;
+}
+
+
+
+
+
+
